@@ -1,0 +1,741 @@
+/* ============================================
+   BASE & TYPOGRAPHY
+   ============================================ */
+:root {
+    --primary: #1e3c64;
+    --primary-light: #2a5298;
+    --primary-pale: #e8eef6;
+    --accent: #2980b9;
+    --accent-light: #d4e6f1;
+    --text: #2c3e50;
+    --text-light: #5a6c7e;
+    --bg: #fafbfd;
+    --white: #ffffff;
+    --border: #dce3eb;
+    --shadow: 0 2px 12px rgba(30, 60, 100, 0.08);
+    --shadow-hover: 0 4px 20px rgba(30, 60, 100, 0.14);
+    --radius: 8px;
+    --sidebar-width: 280px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text);
+    background: var(--bg);
+}
+
+h1, h2, h3, h4 {
+    color: var(--primary);
+    line-height: 1.3;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--primary);
+}
+
+h3 {
+    font-size: 1.3rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+h4 {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+strong {
+    color: var(--primary);
+}
+
+em {
+    font-style: italic;
+}
+
+ul, ol {
+    margin-bottom: 1rem;
+    padding-left: 1.5em;
+}
+
+li {
+    margin-bottom: 0.4em;
+}
+
+/* ============================================
+   SIDEBAR NAVIGATION
+   ============================================ */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 1.5rem 0;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+}
+
+.sidebar-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+}
+
+.sidebar-close {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar > ul > li {
+    margin-bottom: 0;
+}
+
+.sidebar > ul > li > a {
+    display: block;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.sidebar > ul > li > a:hover,
+.sidebar > ul > li > a.active {
+    background: var(--primary-pale);
+    border-left-color: var(--primary);
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.sidebar ul ul {
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul ul li a {
+    display: block;
+    padding: 0.3rem 1.5rem 0.3rem 2.5rem;
+    font-size: 0.84rem;
+    font-weight: 400;
+    color: var(--text-light);
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.sidebar ul ul li a:hover,
+.sidebar ul ul li a.active {
+    color: var(--primary);
+    background: var(--primary-pale);
+    text-decoration: none;
+}
+
+/* Menu toggle button */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 200;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+}
+
+.menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--primary);
+    margin: 4px 0;
+    transition: 0.3s;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+    margin-left: var(--sidebar-width);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: var(--white);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    color: var(--white);
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+}
+
+.hero .subtitle {
+    font-size: 1.15rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.hero-meta {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.hero-meta .separator {
+    margin: 0 0.75rem;
+}
+
+/* ============================================
+   MAIN CONTAINER
+   ============================================ */
+.container {
+    margin-left: var(--sidebar-width);
+    max-width: calc(900px + var(--sidebar-width));
+    padding: 2rem 3rem 4rem;
+}
+
+section {
+    margin-bottom: 3.5rem;
+}
+
+/* ============================================
+   PROCESS STEPS (ordered list)
+   ============================================ */
+.process-steps {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+    box-shadow: var(--shadow);
+}
+
+.process-steps li {
+    padding: 0.3rem 0;
+}
+
+/* ============================================
+   PROBLEM CARDS
+   ============================================ */
+.problems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.problem-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    padding-left: 4.5rem;
+}
+
+.problem-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.problem-number {
+    position: absolute;
+    left: 1.25rem;
+    top: 1.25rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.problem-card h4 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.problem-card p {
+    font-size: 0.93rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+/* ============================================
+   ACKNOWLEDGEMENT BOX
+   ============================================ */
+.acknowledgement-box {
+    background: #fef9e7;
+    border-left: 4px solid #f0c040;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.acknowledgement-box p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    color: #6d5a00;
+}
+
+/* ============================================
+   CONSEQUENCE LIST
+   ============================================ */
+.consequence-list {
+    background: #fdf2f2;
+    border-left: 4px solid #c0392b;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem 1.25rem 2.5rem;
+    margin: 1rem 0;
+}
+
+.consequence-list li {
+    color: #6b2020;
+    padding: 0.2rem 0;
+}
+
+/* ============================================
+   FRAMEWORK CARDS
+   ============================================ */
+.framework-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.framework-card {
+    background: var(--primary-pale);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-top: 4px solid var(--primary);
+}
+
+.framework-card h4 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.framework-card p {
+    font-size: 0.93rem;
+    margin-bottom: 0.5rem;
+}
+
+.framework-card .cite {
+    font-size: 0.82rem;
+}
+
+/* ============================================
+   PRINCIPLE BLOCKS
+   ============================================ */
+.principle {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    margin: 1.5rem 0;
+    box-shadow: var(--shadow);
+}
+
+.principle-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.principle-number {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.principle-header h3 {
+    margin: 0;
+}
+
+.principle ul {
+    margin-top: 0.5rem;
+}
+
+/* ============================================
+   CONSIDERATION SECTIONS (Privacy, Conflicts)
+   ============================================ */
+.consideration-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.75rem;
+    margin: 1.5rem 0;
+    box-shadow: var(--shadow);
+}
+
+.consideration-section h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+/* ============================================
+   STEPS TIMELINE
+   ============================================ */
+.steps-timeline {
+    position: relative;
+    padding-left: 3rem;
+    margin: 2rem 0;
+}
+
+.steps-timeline::before {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--primary), var(--accent));
+    border-radius: 2px;
+}
+
+.step {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.step-number {
+    position: absolute;
+    left: -3rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    z-index: 1;
+    border: 3px solid var(--bg);
+}
+
+.step-content {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow);
+    flex: 1;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.step-content:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateX(4px);
+}
+
+.step-content h4 {
+    margin-bottom: 0.3rem;
+}
+
+.step-content p {
+    margin-bottom: 0;
+    font-size: 0.93rem;
+    color: var(--text-light);
+}
+
+/* ============================================
+   BENEFITS GRID
+   ============================================ */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.benefit-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.benefit-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.benefit-icon {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+}
+
+.benefit-card h4 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.benefit-card p {
+    font-size: 0.93rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+/* ============================================
+   CITATIONS
+   ============================================ */
+.cite {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* ============================================
+   CLOSING QUOTE
+   ============================================ */
+.closing-quote {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--primary);
+    border-left: 4px solid var(--primary);
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+    background: var(--primary-pale);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    line-height: 1.6;
+}
+
+/* ============================================
+   REFERENCES
+   ============================================ */
+.references-list {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+    box-shadow: var(--shadow);
+}
+
+.references-list li {
+    padding: 0.5rem 0;
+    font-size: 0.92rem;
+    border-bottom: 1px solid #f0f2f5;
+    line-height: 1.6;
+}
+
+.references-list li:last-child {
+    border-bottom: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    margin-left: var(--sidebar-width);
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text-light);
+    font-style: italic;
+    background: var(--white);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1100px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+    }
+
+    .sidebar-close {
+        display: block;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero,
+    .container,
+    footer {
+        margin-left: 0;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .container {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+
+    .hero {
+        padding: 3.5rem 1.25rem 2.5rem;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero .subtitle {
+        font-size: 1rem;
+    }
+
+    .container {
+        padding: 1.5rem 1rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .problems-grid,
+    .framework-cards,
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .problem-card {
+        padding-left: 4rem;
+    }
+
+    .steps-timeline {
+        padding-left: 2.5rem;
+    }
+
+    .step-number {
+        left: -2.5rem;
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.85rem;
+    }
+
+    .steps-timeline::before {
+        left: 1rem;
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+    .sidebar,
+    .menu-toggle {
+        display: none !important;
+    }
+
+    .hero,
+    .container,
+    footer {
+        margin-left: 0;
+    }
+
+    .hero {
+        background: var(--primary) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .problem-card,
+    .step-content,
+    .benefit-card,
+    .principle,
+    .consideration-section {
+        break-inside: avoid;
+    }
+}
